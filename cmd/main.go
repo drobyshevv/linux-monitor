@@ -2,14 +2,14 @@ package main
 
 import (
 	"fmt"
-	"github.com/drobyshevv/linux-monitor/internal/cpu"
+	"github.com/drobyshevv/linux-monitor/internal/ram"
 )
 
 func main() {
-	cpu := cpu.NewCPU()
-	m, err := cpu.Collect()
+	ram := ram.NewRAM()
+	m, err := ram.Collect()
 	if err != nil {
 		panic(err)
 	}
-	fmt.Println(m.Usage)
+	fmt.Printf("%+v\n", m)
 }
