@@ -73,7 +73,7 @@ func (ram *RAM) Collect() (Metrics, error) {
 	m := Metrics{}
 
 	m.Total = ram.total
-	m.Used = ram.total - ram.free
+	m.Used = ram.total - ram.available
 	m.Available = ram.available
 	m.Usage = (float64(m.Used) / float64(m.Total)) * 100
 	m.Free = ram.free
