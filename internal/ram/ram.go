@@ -54,19 +54,19 @@ func (ram *RAM) Collect() (Metrics, error) {
 		}
 		switch string(parts[0]) {
 		case "MemTotal:":
-			ram.total, err = strconv.ParseUint(string(parts[1]), 10, 64)
+			ram.total, _ = strconv.ParseUint(string(parts[1]), 10, 64)
 		case "MemFree:":
-			ram.free, err = strconv.ParseUint(string(parts[1]), 10, 64)
+			ram.free, _ = strconv.ParseUint(string(parts[1]), 10, 64)
 		case "MemAvailable:":
-			ram.available, err = strconv.ParseUint(string(parts[1]), 10, 64)
+			ram.available, _ = strconv.ParseUint(string(parts[1]), 10, 64)
 		case "Buffers:":
-			ram.buffers, err = strconv.ParseUint(string(parts[1]), 10, 64)
+			ram.buffers, _ = strconv.ParseUint(string(parts[1]), 10, 64)
 		case "Cached:":
-			ram.cached, err = strconv.ParseUint(string(parts[1]), 10, 64)
+			ram.cached, _ = strconv.ParseUint(string(parts[1]), 10, 64)
 		case "SwapTotal:":
-			ram.swapTotal, err = strconv.ParseUint(string(parts[1]), 10, 64)
+			ram.swapTotal, _ = strconv.ParseUint(string(parts[1]), 10, 64)
 		case "SwapFree:":
-			ram.swapFree, err = strconv.ParseUint(string(parts[1]), 10, 64)
+			ram.swapFree, _ = strconv.ParseUint(string(parts[1]), 10, 64)
 		}
 	}
 
